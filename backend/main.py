@@ -19,7 +19,11 @@ origins = []
 for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(","):
     origin = origin.strip()
     if origin:
-        origins.append(origin if origin.startswith(("http://", "https://")) else f"https://{origin}")
+        if not origin.startswith(("http://", "https://")):
+            if not origin.startswith(("localhost", "127.0.0.1")) and "." not in origin:
+                origin = f"{origin}.onrender.com"
+            origin = f"https://{origin}"
+        origins.append(origin)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
