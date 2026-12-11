@@ -101,7 +101,7 @@ async def run_agents(job_id: str, topic: str) -> None:
         else:
             report = (
                 f"# {topic}\n\n"
-                f"> *Demo Mode (add `OPENROUTER_API_KEY` in `backend/.env` for live AI)*\n\n"
+                f"> *Demo Mode (add `OPENROUTER_API_KEY` to the backend environment for live AI)*\n\n"
                 f"## Key Findings\n- Rapid adoption and innovation in **{topic}**.\n"
                 f"- Multi-agent workflows break complex tasks into Research, Analysis, and Writing.\n\n"
                 f"## Conclusion\n**{topic}** benefits from clear structure and real-time observability."
