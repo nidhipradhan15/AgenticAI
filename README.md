@@ -71,12 +71,12 @@ Open `http://localhost:5173`. By default, the frontend connects to `http://local
 
 Keep real credentials in local environment files or deployment settings. Do not commit them.
 
-## Deployment
+## Deploy to Render
 
-The frontend and backend can be deployed as separate services. Build the frontend with `npm run build` from `frontend` and serve its `dist` directory. Run the backend from `backend` with:
+The root `render.yaml` defines a Render Blueprint with separate frontend and backend services. To deploy:
 
-```bash
-uvicorn main:app --host 0.0.0.0 --port $PORT
-```
+1. Push this repository, including `render.yaml`, to a Git provider connected to Render.
+2. In the Render Dashboard, choose **New + → Blueprint**, select this repository, and apply the Blueprint.
+3. Optionally add `OPENROUTER_API_KEY` to the `agenticai-backend` service's environment variables to enable live model responses. Without it, the app runs in demo mode.
 
-Configure `VITE_API_URL` to the deployed backend URL and `ALLOWED_ORIGINS` to the deployed frontend origin. Add `OPENROUTER_API_KEY` to the backend environment only if live model responses are needed. The backend exposes `GET /health` for health checks.
+The Blueprint connects the frontend and backend using their Render hostnames, configures the backend health check at `/health`, and deploys both services on Render's free plan. Free web services can spin down when idle, so the first request after inactivity may take longer.

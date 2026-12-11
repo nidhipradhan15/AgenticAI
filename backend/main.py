@@ -15,10 +15,14 @@ load_dotenv(Path(__file__).with_name(".env"))
 
 app = FastAPI(title="AI Research Assistant")
 
-origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+origins = []
+for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(","):
+    origin = origin.strip()
+    if origin:
+        origins.append(origin if origin.startswith(("http://", "https://")) else f"https://{origin}")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[o.strip() for o in origins if o.strip()],
+    allow_origins=origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
